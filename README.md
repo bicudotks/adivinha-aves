@@ -1,4 +1,4 @@
-# Adivinha Aves
+# AdivinhAves
 
 Jogo educativo de identificação de aves pelo canto. O jogador escuta a vocalização e escolhe a ave certa entre quatro opções, em 8 rodadas.
 
