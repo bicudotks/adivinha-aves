@@ -15,6 +15,8 @@ Jogo educativo de identificação de aves pelo canto. O jogador escuta a vocaliz
 
 Jogo idealizado e criado por Thiago Bicudo, Kelly Torralvo e Mariane Bolshon. Gravações: Thiago Bicudo.
 
+Logo: um bem-te-vi dentro de um anel feito com a forma de onda (oscilograma) da gravação do bem-te-vi usada no jogo. Desenho original, sob a mesma licença do código.
+
 Fotos: [iNaturalist](https://www.inaturalist.org), sob licenças Creative Commons. A lista completa, com autor e licença de cada foto, está em `fotos.json` e na tela "Créditos" do jogo.
 
 Nomes científicos e populares seguem a lista do Comitê Brasileiro de Registros Ornitológicos (Pacheco et al. 2021). Dados das fichas: WikiAves.

@@ -10,10 +10,14 @@ Full license text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 You may share and adapt the code for non-commercial purposes, provided that you
 give appropriate credit and distribute your contributions under the same license.
 
-PHOTOGRAPHS: the photos in images/ (except logo-ave.png and compartilhar.jpg)
+PHOTOGRAPHS: the photos in images/ (except logo.svg, icone-180.png and compartilhar.jpg)
 were taken from iNaturalist and keep their own Creative Commons licenses
 (CC0, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA). Author, license and source of
 each photo are listed in fotos.json and on the game's "Créditos" screen.
 
 SOUNDS: the recordings in sounds/ are by Thiago Bicudo and are licensed under
 CC BY-NC-SA 4.0, like the code.
+
+LOGO: images/logo.svg (a great kiskadee inside a ring drawn from the
+waveform of the game's own recording) is an original design by the authors
+and is licensed under CC BY-NC-SA 4.0, like the code.
