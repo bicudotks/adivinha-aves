@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adivinha Aves</title>
+<meta name="description" content="Ouça o canto e descubra qual ave está cantando. Um jogo sobre as vozes das aves do Brasil.">
+<meta name="theme-color" content="#2F4A26">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Adivinha Aves">
+<meta property="og:description" content="Ouça o canto e descubra qual ave está cantando. Um jogo sobre as vozes das aves do Brasil.">
+<meta property="og:url" content="https://bicudotks.github.io/adivinha-aves/">
+<meta property="og:image" content="https://bicudotks.github.io/adivinha-aves/images/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/logo-ave.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Spectral:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+
+<style>
+/* ====== Paleta e tipografia (mesma família visual do Adivinha Sapos) ====== */
+:root{
+  --papel:#ECEEE3;
+  --papel-2:#E1E5D3;
+  --tinta:#16190F;
+  --verde:#13994E;      /* verde do logo da ave */
+  --verde-escuro:#0F7B3F;
+  --musgo:#2F4A26;
+  --gema:#E6BC2E;       /* amarelo do logo da ave */
+  --erro:#A8432C;
+  --linha:#C5CBB4;
+  --serif:"Spectral", Georgia, "Times New Roman", serif;
+  --sans:"Atkinson Hyperlegible", "Segoe UI", Roboto, sans-serif;
+  --raio:6px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; min-height:100vh; background:var(--papel); color:var(--tinta); font-family:var(--sans); font-size:18px; line-height:1.5; -webkit-tap-highlight-color:transparent}
+img{max-width:100%; display:block}
+a{color:var(--musgo)}
+.hide{display:none !important}
+.pagina{max-width:980px; margin:0 auto; padding:20px 24px 12px; min-height:100vh; display:flex; flex-direction:column}
+main{flex:1}
+:focus-visible{outline:3px solid var(--verde); outline-offset:3px}
+
+/* ====== Botões ====== */
+button{font:inherit; cursor:pointer; touch-action:manipulation}
+.btn{display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:0 22px; border-radius:var(--raio); border:2px solid var(--tinta); background:transparent; color:var(--tinta); font-weight:700; font-size:17px}
+.btn svg{width:20px; height:20px; flex:none}
+.btn:hover{background:var(--papel-2)}
+.btn:disabled{opacity:.35; cursor:not-allowed; background:transparent}
+.btn-primario{background:var(--verde); border-color:var(--verde); color:#fff}
+.btn-primario:hover{background:var(--verde-escuro); border-color:var(--verde-escuro)}
+.navegacao{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; margin:28px 0 8px}
+.navegacao > :first-child{justify-self:start}
+.navegacao > :nth-child(2){justify-self:center}
+.navegacao > :nth-child(3){justify-self:end}
+.link{background:none; border:0; padding:0; color:inherit; text-decoration:underline; font-size:inherit}
+
+/* ====== Cabeçalho do jogo ====== */
+.topo{display:flex; align-items:center; gap:16px; padding-bottom:16px; border-bottom:1px solid var(--linha); margin-bottom:24px}
+.marca{display:flex; align-items:center; gap:10px; font-family:var(--serif); font-weight:700; font-size:22px}
+.marca img{width:46px}
+.progresso{flex:1; display:flex; justify-content:flex-end; align-items:center; gap:4px}
+.celula{width:30px; height:10px; border-radius:2px; border:1.5px solid var(--musgo)}
+.celula.atual{background:var(--tinta); border-color:var(--tinta)}
+.celula.certa{background:var(--verde); border-color:var(--verde)}
+.celula.errada{background:var(--erro); border-color:var(--erro)}
+
+/* ====== Abertura ====== */
+.abertura{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:48px; align-items:center; min-height:78vh; padding:4vh 0}
+.abertura .logo{width:100%; max-width:240px; justify-self:center}
+.abertura h1{font-family:var(--serif); font-weight:700; font-size:clamp(46px,7vw,76px); line-height:1; margin:0 0 18px; letter-spacing:-.01em}
+.abertura p{margin:0 0 14px; max-width:36ch}
+.abertura .btn{margin-top:14px}
+.abertura .menor{color:var(--musgo); font-size:16px}
+
+/* ====== Pergunta ====== */
+.pergunta-cab h2{font-family:var(--serif); font-weight:700; font-size:clamp(30px,4.4vw,44px); line-height:1.1; margin:0}
+.pergunta-cab p{margin:4px 0 0; color:var(--musgo)}
+.sonograma{margin:20px 0 24px; background:var(--musgo); border-radius:var(--raio); display:flex; align-items:center; gap:18px; padding:14px 18px 14px 14px}
+.tocar{flex:none; width:64px; height:64px; border-radius:50%; border:0; background:var(--gema); color:var(--tinta); display:grid; place-items:center}
+.tocar svg{width:26px; height:26px}
+.tocar:hover{background:#F0CB4A}
+.sonograma canvas{flex:1; height:64px; width:100%; display:block}
+.sonograma .dica{color:#F3E3A6; font-size:15px; margin:0; flex:none; max-width:13ch; line-height:1.3}
+
+.pranchas{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+.prancha{background:#fff; border:1px solid var(--linha); border-radius:var(--raio); padding:10px 10px 0; text-align:left; color:inherit; transition:transform .15s, box-shadow .15s}
+.prancha:hover{transform:translateY(-2px); box-shadow:0 6px 16px rgba(47,74,38,.18)}
+.foto-opcao{position:relative}
+.foto-opcao img{width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:3px}
+.foto-opcao small{position:absolute; right:4px; bottom:4px; background:rgba(22,25,15,.6); color:#fff; font-size:11px; line-height:1.2; padding:2px 6px; border-radius:3px; max-width:90%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.etiqueta{display:block; padding:10px 4px 12px}
+.etiqueta b{display:block; font-size:19px; line-height:1.25}
+.etiqueta i{font-family:var(--serif); font-weight:500; font-size:17px; color:var(--musgo)}
+
+/* ====== Resposta ====== */
+.veredito{display:inline-flex; align-items:center; gap:8px; font-weight:700; padding:6px 12px; border-radius:var(--raio); margin-bottom:12px}
+.veredito svg{width:18px; height:18px}
+.veredito.certo{background:var(--verde); color:#fff}
+.veredito.errado{background:var(--erro); color:#fff}
+.ficha h2{font-family:var(--serif); font-weight:700; font-size:clamp(34px,5vw,52px); line-height:1.05; margin:0}
+.ficha .cientifico{font-family:var(--serif); font-style:italic; font-size:24px; color:var(--musgo); margin:4px 0 16px}
+.ficha ul{margin:0 0 22px; padding-left:1.1em; max-width:68ch}
+.ficha li{margin:0 0 6px}
+.ficha li::marker{color:var(--verde)}
+.galeria{display:grid; gap:12px; grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+.galeria figure{margin:0}
+.galeria .moldura{background:var(--tinta); border-radius:var(--raio); overflow:hidden; aspect-ratio:4/5}
+.galeria.uma .moldura{aspect-ratio:auto}
+.galeria img{width:100%; height:100%; object-fit:contain}
+.galeria figcaption, .credito{font-size:13px; color:var(--musgo); margin-top:6px; line-height:1.35}
+.erro-texto{font-size:20px; margin:0 0 20px; max-width:40ch}
+.revelacao{display:flex; gap:18px; align-items:center; background:#fff; border:1px solid var(--linha); border-radius:var(--raio); padding:12px; max-width:600px}
+.revelacao img{width:170px; aspect-ratio:4/3; object-fit:cover; border-radius:3px}
+.revelacao p{margin:0}
+.revelacao b{font-family:var(--serif); font-size:24px}
+.revelacao i{font-family:var(--serif); color:var(--musgo)}
+
+/* ====== Placar ====== */
+.placar{padding:5vh 0 2vh}
+.placar h2{font-family:var(--serif); font-weight:700; font-size:clamp(40px,6vw,60px); line-height:1.05; margin:0 0 8px; max-width:18ch}
+.placar .resumo{font-size:22px; margin:0 0 18px}
+.estrelas{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 26px}
+.estrelas svg{width:38px; height:38px}
+.estrelas .cheia{fill:var(--gema); stroke:#B8901A; stroke-width:1}
+.estrelas .vazia{fill:none; stroke:var(--musgo); stroke-width:1.5}
+.lista-final{list-style:none; padding:0; margin:0 0 26px; display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px}
+.lista-final li{display:flex; gap:10px; align-items:center; background:#fff; border:1px solid var(--linha); border-radius:var(--raio); padding:6px}
+.lista-final img{width:56px; height:56px; object-fit:cover; border-radius:3px}
+.lista-final span{font-size:15px; line-height:1.3}
+.lista-final .marca-certa{color:var(--verde); font-weight:700}
+.lista-final .marca-errada{color:var(--erro); font-weight:700}
+
+/* ====== Créditos ====== */
+.creditos h2{font-family:var(--serif); font-size:40px; margin:0 0 8px}
+.creditos table{border-collapse:collapse; width:100%; font-size:15px; margin:12px 0 24px}
+.creditos th, .creditos td{text-align:left; padding:6px 8px; border-bottom:1px solid var(--linha); vertical-align:top}
+.creditos td i{font-family:var(--serif)}
+
+/* ====== Rodapé ====== */
+.rodape{border-top:1px solid var(--linha); margin-top:32px; padding:14px 0 6px; font-size:14px; color:var(--musgo); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+
+@media (max-width:760px){
+  body{font-size:17px}
+  .pagina{padding:14px 16px 10px}
+  .abertura{grid-template-columns:1fr; gap:18px; min-height:0; padding-top:2vh}
+  .abertura .logo{max-width:150px; justify-self:start}
+  .marca span{display:none}
+  .celula{width:18px}
+  .pranchas{gap:12px}
+  .etiqueta b{font-size:17px}
+  .sonograma .dica{display:none}
+  .galeria:not(.uma){display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px}
+  .galeria:not(.uma) figure{flex:0 0 78%; scroll-snap-align:start}
+  .revelacao{flex-direction:column; align-items:flex-start}
+  .btn{padding:0 16px}
+  .creditos table{font-size:13px}
+}
+@media (max-width:480px){ .pranchas{grid-template-columns:1fr} .navegacao .btn span{display:none} }
+@media (prefers-reduced-motion:reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+<div class="pagina">
+<main>
+  <section id="inicio" class="abertura">
+    <img class="logo" src="images/logo-ave.png" alt="">
+    <div>
+      <h1>Adivinha Aves</h1>
+      <p>Ouça o canto e descubra qual ave está cantando.</p>
+      <p class="menor">São 8 cantos. Para cada um, escolha a ave certa entre quatro opções.</p>
+      <button class="btn btn-primario" onclick="iniciarJogo()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+        Começar
+      </button>
+    </div>
+  </section>
+
+  <header id="topo" class="topo hide">
+    <div class="marca"><img src="images/logo-ave.png" alt=""><span>Adivinha Aves</span></div>
+    <nav class="progresso" id="progresso" aria-label="Progresso do jogo"></nav>
+  </header>
+
+  <section id="jogo" class="hide">
+    <div class="pergunta-cab">
+      <h2>Que ave está cantando?</h2>
+      <p id="contador"></p>
+    </div>
+    <div class="sonograma">
+      <button class="tocar" id="btnSom" aria-label="Ouvir o canto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+      </button>
+      <canvas id="onda" aria-hidden="true"></canvas>
+      <p class="dica">Toque para ouvir de novo</p>
+    </div>
+    <div class="pranchas" id="opcoesGrid"></div>
+    <div class="navegacao">
+      <button class="btn" id="btnVoltar" aria-label="Voltar" onclick="voltar()"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg><span>Voltar</span></button>
+      <button class="btn" aria-label="Reiniciar" onclick="reiniciar()"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg><span>Reiniciar</span></button>
+      <span></span>
+    </div>
+  </section>
+
+  <section id="info" class="ficha hide"></section>
+  <section id="mensagemErro" class="ficha hide"></section>
+
+  <section id="final" class="placar hide">
+    <h2 id="mensagem"></h2>
+    <p class="resumo" id="resumo"></p>
+    <div class="estrelas" id="estrelas" role="img"></div>
+    <ul class="lista-final" id="listaFinal"></ul>
+    <button class="btn btn-primario" onclick="reiniciar()"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>Jogar novamente</button>
+  </section>
+
+  <section id="creditos" class="creditos hide">
+    <h2>Créditos</h2>
+    <p>Jogo idealizado e criado por Thiago Bicudo, Kelly Torralvo e Mariane Bolshon. Gravações dos cantos: Thiago Bicudo.</p>
+    <p>Fotos do <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a>, sob licenças Creative Commons. Cada foto pertence ao seu autor.</p>
+    <table><thead><tr><th>Espécie</th><th>Autor</th><th>Licença</th></tr></thead><tbody id="tabelaCreditos"></tbody></table>
+    <button class="btn" onclick="fecharCreditos()"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>Voltar ao jogo</button>
+  </section>
+</main>
+
+<footer class="rodape">
+  <span>© Criado por Thiago Bicudo, Kelly Torralvo e Mariane Bolshon</span>
+  <button class="link" onclick="abrirCreditos()">Créditos das fotos</button>
+</footer>
+</div>
+
+<script>
+// ================================
+// CONTEÚDO DO JOGO
+// Para trocar uma espécie, edite "especies" e "perguntas" abaixo.
+// ================================
+const especies = {
+ "Pitangus sulphuratus": {
+  "nome": "bem-te-vi",
+  "fotos": [
+   {
+    "arquivo": "images/pitangus-sulphuratus-1.jpg",
+    "autor": "Dario Sanches",
+    "licenca": "CC BY-SA",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/1766279"
+   },
+   {
+    "arquivo": "images/pitangus-sulphuratus-2.jpg",
+    "autor": "Gregory \"Slobirdr\" Smith",
+    "licenca": "CC BY-SA",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/1766283"
+   },
+   {
+    "arquivo": "images/pitangus-sulphuratus-3.jpg",
+    "autor": "Dirk Feldhaus Marquard",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/254053451"
+   }
+  ]
+ },
+ "Ara macao": {
+  "nome": "araracanga",
+  "outro": "arara-canga",
+  "fotos": [
+   {
+    "arquivo": "images/ara-macao-1.jpg",
+    "autor": "José Antonio Linage Espinosa",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/30793273"
+   },
+   {
+    "arquivo": "images/ara-macao-2.jpg",
+    "autor": "Jonas Konicek",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/172946758"
+   },
+   {
+    "arquivo": "images/ara-macao-3.jpg",
+    "autor": "John Turner Cambridge",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/624458795"
+   }
+  ]
+ },
+ "Thraupis episcopus": {
+  "nome": "sanhaço-da-amazônia",
+  "fotos": [
+   {
+    "arquivo": "images/thraupis-episcopus-1.jpg",
+    "autor": "Ad Konings",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/177459123"
+   },
+   {
+    "arquivo": "images/thraupis-episcopus-2.jpg",
+    "autor": "Gabriel Camilo Jaramillo Giraldo",
+    "licenca": "CC BY-NC-SA",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/71097300"
+   },
+   {
+    "arquivo": "images/thraupis-episcopus-3.jpg",
+    "autor": "Esteban Poveda",
+    "licenca": "CC BY",
+    "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/172789970"
+   }
+  ]
+ },
+ "Tyrannus melancholicus": {
+  "nome": "suiriri",
+  "fotos": [
+   {
+    "arquivo": "images/tyrannus-melancholicus-1.jpg",
+    "autor": "Steven Mlodinow",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/254986834"
+   }
+  ]
+ },
+ "Pharomachrus pavoninus": {
+  "nome": "quetzal-pavão",
+  "fotos": [
+   {
+    "arquivo": "images/pharomachrus-pavoninus-1.jpg",
+    "autor": "Jeff Harding",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/38018479"
+   }
+  ]
+ },
+ "Columbina passerina": {
+  "nome": "rolinha-cinzenta",
+  "fotos": [
+   {
+    "arquivo": "images/columbina-passerina-1.jpg",
+    "autor": "Juan Sangiovanni",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/381628971"
+   }
+  ]
+ },
+ "Tangara chilensis": {
+  "nome": "sete-cores-da-amazônia",
+  "fotos": [
+   {
+    "arquivo": "images/tangara-chilensis-1.jpg",
+    "autor": "Phil Kahler",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/52936224"
+   }
+  ]
+ },
+ "Tigrisoma lineatum": {
+  "nome": "socó-boi",
+  "fotos": [
+   {
+    "arquivo": "images/tigrisoma-lineatum-1.jpg",
+    "autor": "Cláudio Dias Timm",
+    "licenca": "CC BY-NC-SA",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/21359"
+   }
+  ]
+ },
+ "Perissocephalus tricolor": {
+  "nome": "maú",
+  "outro": "pássaro-boi",
+  "fotos": [
+   {
+    "arquivo": "images/perissocephalus-tricolor-1.jpg",
+    "autor": "Paul Cools",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/34789703"
+   },
+   {
+    "arquivo": "images/perissocephalus-tricolor-2.jpg",
+    "autor": "Mikael Bauer",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/29477439"
+   }
+  ]
+ },
+ "Troglodytes musculus": {
+  "nome": "corruíra",
+  "fotos": [
+   {
+    "arquivo": "images/troglodytes-musculus-1.jpg",
+    "autor": "elhoffa",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/2074835"
+   }
+  ]
+ },
+ "Cephalopterus ornatus": {
+  "nome": "anambé-preto",
+  "fotos": [
+   {
+    "arquivo": "images/cephalopterus-ornatus-1.jpg",
+    "autor": "Sidnei Dantas",
+    "licenca": "CC BY-SA",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/98237603"
+   }
+  ]
+ },
+ "Sicalis columbiana": {
+  "nome": "canário-do-amazonas",
+  "fotos": [
+   {
+    "arquivo": "images/sicalis-columbiana-1.jpg",
+    "autor": "Nelson Wisnik",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/8261850"
+   }
+  ]
+ },
+ "Lipaugus vociferans": {
+  "nome": "cricrió",
+  "fotos": [
+   {
+    "arquivo": "images/lipaugus-vociferans-1.jpg",
+    "autor": "D.F.Silva",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/46111503"
+   },
+   {
+    "arquivo": "images/lipaugus-vociferans-2.jpg",
+    "autor": "Max Wolf Breshears",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/405214933"
+   },
+   {
+    "arquivo": "images/lipaugus-vociferans-3.jpg",
+    "autor": "Eric van den Berghe",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/63906796"
+   }
+  ]
+ },
+ "Turdus leucomelas": {
+  "nome": "sabiá-barranco",
+  "fotos": [
+   {
+    "arquivo": "images/turdus-leucomelas-1.jpg",
+    "autor": "Christoph Moning",
+    "licenca": "CC BY",
+    "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/445697745"
+   }
+  ]
+ },
+ "Ramphastos tucanus": {
+  "nome": "tucano-de-papo-branco",
+  "fotos": [
+   {
+    "arquivo": "images/ramphastos-tucanus-1.jpg",
+    "autor": "Gerry van Tonder",
+    "licenca": "CC BY",
+    "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/56615689"
+   }
+  ]
+ },
+ "Estrilda astrild": {
+  "nome": "bico-de-lacre",
+  "fotos": [
+   {
+    "arquivo": "images/estrilda-astrild-1.jpg",
+    "autor": "Daniel Raposo",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/4814781"
+   }
+  ]
+ },
+ "Ramphocelus carbo": {
+  "nome": "pipira-vermelha",
+  "fotos": [
+   {
+    "arquivo": "images/ramphocelus-carbo-1.jpg",
+    "autor": "tomasjlinares",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/51407148"
+   },
+   {
+    "arquivo": "images/ramphocelus-carbo-2.jpg",
+    "autor": "ierpabirding2019",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/57574978"
+   },
+   {
+    "arquivo": "images/ramphocelus-carbo-3.jpg",
+    "autor": "Nico Vromant",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/13599887"
+   }
+  ]
+ },
+ "Euphonia chlorotica": {
+  "nome": "fim-fim",
+  "fotos": [
+   {
+    "arquivo": "images/euphonia-chlorotica-1.jpg",
+    "autor": "Dario Sanches",
+    "licenca": "CC BY-SA",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/17518"
+   }
+  ]
+ },
+ "Volatinia jacarina": {
+  "nome": "tiziu",
+  "fotos": [
+   {
+    "arquivo": "images/volatinia-jacarina-1.jpg",
+    "autor": "Gonzalo Zepeda Martínez",
+    "licenca": "CC BY-SA",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/2114103"
+   }
+  ]
+ },
+ "Cyphorhinus arada": {
+  "nome": "uirapuru-da-guiana",
+  "outro": "uirapuru-verdadeiro",
+  "fotos": [
+   {
+    "arquivo": "images/cyphorhinus-arada-1.jpg",
+    "autor": "Hudson Martins Soares",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/64710935"
+   },
+   {
+    "arquivo": "images/cyphorhinus-arada-2.jpg",
+    "autor": "Paul Cools",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/37787109"
+   }
+  ]
+ },
+ "Pauxi tuberosa": {
+  "nome": "mutum-cavalo",
+  "fotos": [
+   {
+    "arquivo": "images/pauxi-tuberosa-1.jpg",
+    "autor": "Carlos Sanchez",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/10989330"
+   }
+  ]
+ },
+ "Amazona farinosa": {
+  "nome": "papagaio-moleiro",
+  "fotos": [
+   {
+    "arquivo": "images/amazona-farinosa-1.jpg",
+    "autor": "UM carmelita",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/459709861"
+   }
+  ]
+ },
+ "Opisthocomus hoazin": {
+  "nome": "cigana",
+  "fotos": [
+   {
+    "arquivo": "images/opisthocomus-hoazin-1.jpg",
+    "autor": "David Cook Wildlife Photography",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/5220"
+   }
+  ]
+ },
+ "Cacicus cela": {
+  "nome": "xexéu",
+  "outro": "japiim",
+  "fotos": [
+   {
+    "arquivo": "images/cacicus-cela-1.jpg",
+    "autor": "Ad Konings",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/268858460"
+   },
+   {
+    "arquivo": "images/cacicus-cela-2.jpg",
+    "autor": "Cullen Hanks",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/5220731"
+   },
+   {
+    "arquivo": "images/cacicus-cela-3.jpg",
+    "autor": "Antonio Carlos Silva Moraes",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/98763277"
+   }
+  ]
+ },
+ "Crotophaga ani": {
+  "nome": "anu-preto",
+  "fotos": [
+   {
+    "arquivo": "images/crotophaga-ani-1.jpg",
+    "autor": "Elvis Jimenez",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/64136905"
+   }
+  ]
+ },
+ "Tyto furcata": {
+  "nome": "suindara",
+  "outro": "coruja-da-igreja",
+  "fotos": [
+   {
+    "arquivo": "images/tyto-furcata-1.jpg",
+    "autor": "Paul Cools",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/1975996"
+   }
+  ]
+ },
+ "Psarocolius decumanus": {
+  "nome": "japu",
+  "fotos": [
+   {
+    "arquivo": "images/psarocolius-decumanus-1.jpg",
+    "autor": "Charles J Sharp",
+    "licenca": "CC BY-SA",
+    "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/93426331"
+   }
+  ]
+ },
+ "Harpia harpyja": {
+  "nome": "gavião-real",
+  "fotos": [
+   {
+    "arquivo": "images/harpia-harpyja-1.jpg",
+    "autor": "Luciano Massa",
+    "licenca": "CC BY",
+    "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/228987761"
+   }
+  ]
+ },
+ "Pulsatrix perspicillata": {
+  "nome": "murucututu",
+  "fotos": [
+   {
+    "arquivo": "images/pulsatrix-perspicillata-1.jpg",
+    "autor": "Mark Dennis",
+    "licenca": "CC BY-NC",
+    "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/58602679"
+   }
+  ]
+ },
+ "Ara ararauna": {
+  "nome": "arara-canindé",
+  "fotos": [
+   {
+    "arquivo": "images/ara-ararauna-1.jpg",
+    "autor": "Michael Gäbler",
+    "licenca": "CC BY",
+    "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+    "fonte": "https://www.inaturalist.org/photos/157594387"
+   }
+  ]
+ }
+};
+
+const perguntas = [
+ {
+  "som": "sounds/som1.mp3",
+  "certa": "Pitangus sulphuratus",
+  "opcoes": [
+   "Ara macao",
+   "Pitangus sulphuratus",
+   "Thraupis episcopus",
+   "Tyrannus melancholicus"
+  ],
+  "ficha": [
+   "Provavelmente o pássaro mais popular do Brasil. O nome imita o canto: bem-te-vi!",
+   "Mede de 20 a 25 cm e pesa de 52 a 68 g.",
+   "Põe de 2 a 4 ovos.",
+   "Come centenas de insetos por dia, mas também frutas, ovos de outras aves, lagartixas, pequenas cobras, peixes e girinos."
+  ]
+ },
+ {
+  "som": "sounds/som2.mp3",
+  "certa": "Thraupis episcopus",
+  "opcoes": [
+   "Pharomachrus pavoninus",
+   "Columbina passerina",
+   "Thraupis episcopus",
+   "Tangara chilensis"
+  ],
+  "ficha": [
+   "Um dos pássaros mais comuns da Amazônia, das bordas de floresta aos quintais da cidade.",
+   "Macho e fêmea são iguais.",
+   "Mede cerca de 17,5 cm e pesa de 27 a 45 g.",
+   "Põe de 2 a 3 ovos.",
+   "Come frutinhas, brotos, néctar e insetos."
+  ]
+ },
+ {
+  "som": "sounds/som3.mp3",
+  "certa": "Perissocephalus tricolor",
+  "opcoes": [
+   "Tigrisoma lineatum",
+   "Perissocephalus tricolor",
+   "Troglodytes musculus",
+   "Cephalopterus ornatus"
+  ],
+  "ficha": [
+   "Também chamado de pássaro-boi. A cabeça não tem penas: a pele é azul.",
+   "O canto lembra um berrante de boiadeiro misturado ao rugido de uma onça. Quem ouve na mata às vezes se assusta.",
+   "Mede cerca de 35 cm e pesa de 320 a 360 g.",
+   "Come frutas e, às vezes, insetos grandes."
+  ]
+ },
+ {
+  "som": "sounds/som4.mp3",
+  "certa": "Lipaugus vociferans",
+  "opcoes": [
+   "Sicalis columbiana",
+   "Lipaugus vociferans",
+   "Turdus leucomelas",
+   "Ramphastos tucanus"
+  ],
+  "ficha": [
+   "Tem um dos cantos mais altos da Amazônia, mas a plumagem cinza faz ele passar despercebido.",
+   "Vários machos cantam juntos no mesmo lugar para atrair as fêmeas.",
+   "Mede de 24 a 28 cm e pesa de 67 a 83 g.",
+   "Come principalmente frutos."
+  ]
+ },
+ {
+  "som": "sounds/som5.mp3",
+  "certa": "Ramphocelus carbo",
+  "opcoes": [
+   "Estrilda astrild",
+   "Ramphocelus carbo",
+   "Euphonia chlorotica",
+   "Volatinia jacarina"
+  ],
+  "ficha": [
+   "O macho tem a base do bico branca e brilhante, que parece uma peça de porcelana.",
+   "Anda em bandos de até 20 aves, que dão o alarme juntos quando algo se aproxima.",
+   "Mede de 16 a 18 cm e pesa de 21 a 37 g.",
+   "Põe de 2 a 3 ovos.",
+   "Come insetos e pequenos frutos."
+  ]
+ },
+ {
+  "som": "sounds/som6.mp3",
+  "certa": "Cyphorhinus arada",
+  "opcoes": [
+   "Cyphorhinus arada",
+   "Pauxi tuberosa",
+   "Amazona farinosa",
+   "Opisthocomus hoazin"
+  ],
+  "ficha": [
+   "Conta a lenda que, quando o uirapuru canta, todas as outras aves se calam para ouvir.",
+   "Seu canto inspirou o poema sinfônico \"Uirapuru\", de Heitor Villa-Lobos (1917).",
+   "Mede cerca de 12,5 cm e pesa de 18 a 24 g.",
+   "Põe de 2 a 4 ovos.",
+   "Come insetos que encontra no chão da floresta e, às vezes, frutas."
+  ]
+ },
+ {
+  "som": "sounds/som7.mp3",
+  "certa": "Cacicus cela",
+  "opcoes": [
+   "Cacicus cela",
+   "Crotophaga ani",
+   "Tyto furcata",
+   "Psarocolius decumanus"
+  ],
+  "ficha": [
+   "Na Amazônia é conhecido como japiim. É um grande imitador: copia tucanos, papagaios e até ariranhas.",
+   "Vive em colônias e faz ninhos em forma de bolsa pendurada, muitas vezes perto de vespeiros.",
+   "O macho mede de 27 a 29,5 cm, e a fêmea, de 22 a 25 cm. Pesa de 60 a 98 g.",
+   "Põe de 2 a 3 ovos.",
+   "Come principalmente frutos e sementes."
+  ]
+ },
+ {
+  "som": "sounds/som8.mp3",
+  "certa": "Ara macao",
+  "opcoes": [
+   "Ara macao",
+   "Harpia harpyja",
+   "Pulsatrix perspicillata",
+   "Ara ararauna"
+  ],
+  "ficha": [
+   "Araras coloridas aparecem desenhadas na América do Sul do mapa de Cantino, de 1502, um dos primeiros a mostrar o Brasil.",
+   "Mede de 81 a 96 cm e pesa cerca de 1 kg.",
+   "Faz o ninho em ocos de árvores, na estação seca.",
+   "Come principalmente frutos e sementes. Às vezes come argila para eliminar toxinas da comida."
+  ]
+ }
+];
+
+</script>
+
+<script>
+let etapa = 0, respostas = [], ordemOpcoes = [], telaAntesCreditos = "inicio";
+const el = id => document.getElementById(id);
+const telas = ["inicio","jogo","info","mensagemErro","final","creditos"];
+
+const icone = {
+  voltar:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>',
+  avancar:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg>',
+  reiniciar:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>',
+  certo:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>',
+  errado:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6z"/></svg>',
+  play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
+};
+
+const primeiraMaiuscula = s => s.charAt(0).toUpperCase() + s.slice(1);
+const credito = f => `© ${f.autor}, <a href="${f.licenca_url}" target="_blank" rel="noopener">${f.licenca}</a>`;
+
+function mostrarTela(id){
+  telas.forEach(t => el(t).classList.toggle("hide", t !== id));
+  el("topo").classList.toggle("hide", id === "inicio" || id === "creditos");
+  desenharProgresso();
+  window.scrollTo({top:0});
+}
+
+// ====== Áudio e sonograma ======
+const player = new Audio();
+player.preload = "auto";
+let audioCtx = null, analyser = null, dadosFreq = null, animando = false;
+
+function prepararAudio(){
+  if (audioCtx || !/^https?:$/.test(location.protocol)) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new Ctx();
+    const fonte = audioCtx.createMediaElementSource(player);
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.75;
+    fonte.connect(analyser); analyser.connect(audioCtx.destination);
+    dadosFreq = new Uint8Array(analyser.frequencyBinCount);
+  } catch(e) { audioCtx = null; analyser = null; }
+}
+function tocar(){
+  if (audioCtx && audioCtx.state !== "running") audioCtx.resume();
+  player.currentTime = 0;
+  player.play().catch(() => {});
+}
+function pararSom(){ player.pause(); player.currentTime = 0; }
+function iconeSom(tocando){ el("btnSom").innerHTML = tocando ? icone.pause : icone.play; el("btnSom").setAttribute("aria-label", tocando ? "Pausar o canto" : "Ouvir o canto"); }
+player.addEventListener("play",  () => { iconeSom(true); if(!animando){ animando = true; requestAnimationFrame(desenharOnda); } });
+player.addEventListener("pause", () => iconeSom(false));
+player.addEventListener("ended", () => iconeSom(false));
+el("btnSom").onclick = () => { if (player.paused){ if (audioCtx) audioCtx.resume(); player.play().catch(()=>{}); } else player.pause(); };
+
+function desenharOnda(){
+  const c = el("onda"), ctx = c.getContext("2d"), dpr = window.devicePixelRatio || 1;
+  const w = c.clientWidth, h = c.clientHeight;
+  if (!w) { animando = false; return; }
+  if (c.width !== w*dpr || c.height !== h*dpr){ c.width = w*dpr; c.height = h*dpr; }
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
+  const barras = Math.max(24, Math.floor(w / 7));
+  const tocando = !player.paused && !player.ended;
+  if (tocando && analyser) analyser.getByteFrequencyData(dadosFreq);
+  for (let i = 0; i < barras; i++){
+    let v;
+    if (tocando && analyser) v = dadosFreq[Math.floor(i / barras * dadosFreq.length * 0.8)] / 255;
+    else if (tocando) v = 0.25 + 0.55 * Math.abs(Math.sin(i*0.55 + performance.now()/140) * Math.sin(i*0.17 + performance.now()/400));
+    else v = 0.06;
+    const bh = Math.max(3, v * h);
+    ctx.fillStyle = tocando ? "#E6BC2E" : "rgba(230,188,46,.35)";
+    ctx.fillRect(i * (w / barras), (h - bh) / 2, Math.max(2, w / barras - 3), bh);
+  }
+  if (tocando) requestAnimationFrame(desenharOnda); else animando = false;
+}
+window.addEventListener("resize", () => { if (!animando) desenharOnda(); });
+
+// ====== Progresso ======
+function desenharProgresso(){
+  el("progresso").innerHTML = perguntas.map((p,i) => {
+    let cls = "celula";
+    if (respostas[i] === true) cls += " certa";
+    else if (respostas[i] === false) cls += " errada";
+    else if (i === etapa) cls += " atual";
+    return `<span class="${cls}"></span>`;
+  }).join("");
+  const feitas = respostas.filter(r => r !== undefined).length;
+  el("progresso").setAttribute("aria-label", `Progresso: ${feitas} de ${perguntas.length} respondidas`);
+}
+
+// ====== Fluxo ======
+function embaralhar(lista){
+  const a = lista.slice();
+  for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+function iniciarJogo(){
+  etapa = 0; respostas = [];
+  ordemOpcoes = perguntas.map(p => embaralhar(p.opcoes));   // ordem nova a cada partida
+  prepararAudio();
+  if (audioCtx) audioCtx.resume();
+  mostrarPergunta();
+}
+
+function mostrarPergunta(){
+  const p = perguntas[etapa];
+  mostrarTela("jogo");
+  el("contador").textContent = `Canto ${etapa + 1} de ${perguntas.length}`;
+  el("btnVoltar").disabled = etapa === 0;
+  el("opcoesGrid").innerHTML = "";
+  ordemOpcoes[etapa].forEach(sp => {
+    const e = especies[sp], f = e.fotos[0];
+    const b = document.createElement("button");
+    b.className = "prancha";
+    b.innerHTML = `<span class="foto-opcao"><img src="${f.arquivo}" alt="Foto de ${e.nome}" loading="lazy"><small>© ${f.autor}, ${f.licenca}</small></span>
+      <span class="etiqueta"><b>${primeiraMaiuscula(e.nome)}</b><i>${sp}</i></span>`;
+    b.onclick = () => verificar(sp);
+    el("opcoesGrid").appendChild(b);
+  });
+  player.src = p.som;
+  desenharOnda();
+  tocar();
+}
+
+function verificar(sp){
+  const p = perguntas[etapa];
+  respostas[etapa] = sp === p.certa;
+  pararSom();
+  if (respostas[etapa]) mostrarInfo(p); else mostrarErro(p, sp);
+}
+
+function botoesNavegacao(){
+  const ultimo = etapa === perguntas.length - 1;
+  const rotulo = ultimo ? "Ver resultado" : "Próximo";
+  return `<div class="navegacao">
+    <button class="btn" aria-label="Voltar" onclick="voltar()">${icone.voltar}<span>Voltar</span></button>
+    <button class="btn" aria-label="Reiniciar" onclick="reiniciar()">${icone.reiniciar}<span>Reiniciar</span></button>
+    <button class="btn btn-primario" aria-label="${rotulo}" onclick="proxima()"><span>${rotulo}</span>${icone.avancar}</button>
+  </div>`;
+}
+
+function nomeCompleto(e){ return primeiraMaiuscula(e.nome) + (e.outro ? ` <span style="font-weight:500">(${e.outro})</span>` : ""); }
+
+function mostrarInfo(p){
+  const e = especies[p.certa], n = e.fotos.length;
+  el("info").innerHTML = `
+    <span class="veredito certo">${icone.certo}Acertou!</span>
+    <h2>${nomeCompleto(e)}</h2>
+    <p class="cientifico">${p.certa}</p>
+    <ul>${p.ficha.map(t => `<li>${t}</li>`).join("")}</ul>
+    <div class="galeria ${n === 1 ? "uma" : ""}" style="--n:${Math.min(n,3)}">
+      ${e.fotos.map(f => `<figure><div class="moldura"><img src="${f.arquivo}" alt="${e.nome}" loading="lazy"></div><figcaption>${credito(f)}</figcaption></figure>`).join("")}
+    </div>
+    ${botoesNavegacao()}`;
+  mostrarTela("info");
+}
+
+function mostrarErro(p, escolhida){
+  const e = especies[p.certa], f = e.fotos[0];
+  el("mensagemErro").innerHTML = `
+    <span class="veredito errado">${icone.errado}Não foi dessa vez</span>
+    <p class="erro-texto">Não desista, a próxima você acerta!</p>
+    <div class="revelacao"><img src="${f.arquivo}" alt="Foto de ${e.nome}"><p>O canto era de<br><b>${primeiraMaiuscula(e.nome)}</b><br><i>${p.certa}</i></p></div>
+    <p class="credito">Foto: ${credito(f)}</p>
+    ${botoesNavegacao()}`;
+  mostrarTela("mensagemErro");
+}
+
+function proxima(){
+  etapa++;
+  if (etapa >= perguntas.length) mostrarPlacar(); else mostrarPergunta();
+}
+
+function voltar(){
+  if (etapa === 0) return;
+  etapa--;
+  respostas.length = etapa;
+  mostrarPergunta();
+}
+
+function mostrarPlacar(){
+  pararSom();
+  etapa = perguntas.length;
+  const acertos = respostas.filter(r => r === true).length, total = perguntas.length;
+  let msg;
+  if (acertos >= 7) msg = "Uau! Você é um expert em aves!";
+  else if (acertos >= 5) msg = "Que legal! Você conhece muitas aves!";
+  else if (acertos >= 3) msg = "Nada mal! Continue observando as aves!";
+  else msg = "Não desanime! Observe e escute mais as aves!";
+  el("mensagem").textContent = msg;
+  el("resumo").textContent = `Você acertou ${acertos} de ${total}.`;
+  const estrela = cls => `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="${cls}" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>`;
+  el("estrelas").innerHTML = perguntas.map((_, i) => estrela(i < acertos ? "cheia" : "vazia")).join("");
+  el("estrelas").setAttribute("aria-label", `${acertos} estrelas de ${total}`);
+  el("listaFinal").innerHTML = perguntas.map((p,i) => {
+    const e = especies[p.certa];
+    const marca = respostas[i] ? '<span class="marca-certa">Acertou</span>' : '<span class="marca-errada">Errou</span>';
+    return `<li><img src="${e.fotos[0].arquivo}" alt=""><span>${primeiraMaiuscula(e.nome)}<br>${marca}</span></li>`;
+  }).join("");
+  mostrarTela("final");
+}
+
+function reiniciar(){
+  pararSom();
+  etapa = 0; respostas = [];
+  mostrarTela("inicio");
+}
+
+function abrirCreditos(){
+  pararSom();
+  telaAntesCreditos = telas.find(t => !el(t).classList.contains("hide")) || "inicio";
+  if (telaAntesCreditos === "creditos") return;
+  el("tabelaCreditos").innerHTML = Object.entries(especies).flatMap(([sp, e]) =>
+    e.fotos.map(f => `<tr><td>${primeiraMaiuscula(e.nome)}<br><i>${sp}</i></td><td><a href="${f.fonte}" target="_blank" rel="noopener">${f.autor}</a></td><td><a href="${f.licenca_url}" target="_blank" rel="noopener">${f.licenca}</a></td></tr>`)
+  ).join("");
+  mostrarTela("creditos");
+}
+function fecharCreditos(){
+  if (telaAntesCreditos === "jogo") mostrarPergunta(); else mostrarTela(telaAntesCreditos);
+}
+
+desenharProgresso();
+</script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+{
+ "Pitangus sulphuratus": [
+  {
+   "arquivo": "images/pitangus-sulphuratus-1.jpg",
+   "autor": "Dario Sanches",
+   "licenca": "CC BY-SA",
+   "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/1766279",
+   "attr_original": "(c) Dario Sanches, some rights reserved (CC BY-SA)"
+  },
+  {
+   "arquivo": "images/pitangus-sulphuratus-2.jpg",
+   "autor": "Gregory \"Slobirdr\" Smith",
+   "licenca": "CC BY-SA",
+   "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/1766283",
+   "attr_original": "(c) Gregory \"Slobirdr\" Smith, some rights reserved (CC BY-SA)"
+  },
+  {
+   "arquivo": "images/pitangus-sulphuratus-3.jpg",
+   "autor": "Dirk Feldhaus Marquard",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/254053451",
+   "attr_original": "(c) Dirk Feldhaus Marquard, some rights reserved (CC BY-NC), uploaded by Dirk Feldhaus Marquard"
+  }
+ ],
+ "Ara macao": [
+  {
+   "arquivo": "images/ara-macao-1.jpg",
+   "autor": "José Antonio Linage Espinosa",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/30793273",
+   "attr_original": "(c) José Antonio Linage Espinosa, some rights reserved (CC BY-NC), uploaded by José Antonio Linage Espinosa"
+  },
+  {
+   "arquivo": "images/ara-macao-2.jpg",
+   "autor": "Jonas Konicek",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/172946758",
+   "attr_original": "(c) Jonas Konicek, some rights reserved (CC BY-NC), uploaded by Jonas Konicek"
+  },
+  {
+   "arquivo": "images/ara-macao-3.jpg",
+   "autor": "John Turner Cambridge",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/624458795",
+   "attr_original": "(c) John Turner Cambridge, some rights reserved (CC BY-NC), uploaded by John Turner Cambridge"
+  }
+ ],
+ "Thraupis episcopus": [
+  {
+   "arquivo": "images/thraupis-episcopus-1.jpg",
+   "autor": "Ad Konings",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/177459123",
+   "attr_original": "(c) Ad Konings, some rights reserved (CC BY-NC), uploaded by Ad Konings"
+  },
+  {
+   "arquivo": "images/thraupis-episcopus-2.jpg",
+   "autor": "Gabriel Camilo Jaramillo Giraldo",
+   "licenca": "CC BY-NC-SA",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/71097300",
+   "attr_original": "(c) Gabriel Camilo Jaramillo Giraldo, some rights reserved (CC BY-NC-SA), uploaded by Gabriel Camilo Jaramillo Giraldo"
+  },
+  {
+   "arquivo": "images/thraupis-episcopus-3.jpg",
+   "autor": "Esteban Poveda",
+   "licenca": "CC BY",
+   "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/172789970",
+   "attr_original": "(c) Esteban Poveda, some rights reserved (CC BY), uploaded by Esteban Poveda"
+  }
+ ],
+ "Tyrannus melancholicus": [
+  {
+   "arquivo": "images/tyrannus-melancholicus-1.jpg",
+   "autor": "Steven Mlodinow",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/254986834",
+   "attr_original": "(c) Steven Mlodinow, some rights reserved (CC BY-NC), uploaded by Steven Mlodinow"
+  }
+ ],
+ "Pharomachrus pavoninus": [
+  {
+   "arquivo": "images/pharomachrus-pavoninus-1.jpg",
+   "autor": "Jeff Harding",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/38018479",
+   "attr_original": "(c) Jeff Harding, some rights reserved (CC BY-NC), uploaded by Jeff Harding"
+  }
+ ],
+ "Columbina passerina": [
+  {
+   "arquivo": "images/columbina-passerina-1.jpg",
+   "autor": "Juan Sangiovanni",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/381628971",
+   "attr_original": "(c) Juan Sangiovanni, some rights reserved (CC BY-NC), uploaded by Juan Sangiovanni"
+  }
+ ],
+ "Tangara chilensis": [
+  {
+   "arquivo": "images/tangara-chilensis-1.jpg",
+   "autor": "Phil Kahler",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/52936224",
+   "attr_original": "(c) Phil Kahler, some rights reserved (CC BY-NC), uploaded by Phil Kahler"
+  }
+ ],
+ "Tigrisoma lineatum": [
+  {
+   "arquivo": "images/tigrisoma-lineatum-1.jpg",
+   "autor": "Cláudio Dias Timm",
+   "licenca": "CC BY-NC-SA",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/21359",
+   "attr_original": "(c) ClÃ¡udio Dias Timm, some rights reserved (CC BY-NC-SA)"
+  }
+ ],
+ "Perissocephalus tricolor": [
+  {
+   "arquivo": "images/perissocephalus-tricolor-1.jpg",
+   "autor": "Paul Cools",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/34789703",
+   "attr_original": "(c) Paul Cools, some rights reserved (CC BY-NC), uploaded by Paul Cools"
+  },
+  {
+   "arquivo": "images/perissocephalus-tricolor-2.jpg",
+   "autor": "Mikael Bauer",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/29477439",
+   "attr_original": "(c) Mikael Bauer, some rights reserved (CC BY-NC), uploaded by Mikael Bauer"
+  }
+ ],
+ "Troglodytes musculus": [
+  {
+   "arquivo": "images/troglodytes-musculus-1.jpg",
+   "autor": "elhoffa",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/2074835",
+   "attr_original": "(c) elhoffa, some rights reserved (CC BY-NC)"
+  }
+ ],
+ "Cephalopterus ornatus": [
+  {
+   "arquivo": "images/cephalopterus-ornatus-1.jpg",
+   "autor": "Sidnei Dantas",
+   "licenca": "CC BY-SA",
+   "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/98237603",
+   "attr_original": "(c) Sidnei Dantas, some rights reserved (CC BY-SA), uploaded by Sidnei Dantas"
+  }
+ ],
+ "Sicalis columbiana": [
+  {
+   "arquivo": "images/sicalis-columbiana-1.jpg",
+   "autor": "Nelson Wisnik",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/8261850",
+   "attr_original": "(c) Nelson Wisnik, some rights reserved (CC BY-NC), uploaded by Nelson Wisnik"
+  }
+ ],
+ "Lipaugus vociferans": [
+  {
+   "arquivo": "images/lipaugus-vociferans-1.jpg",
+   "autor": "D.F.Silva",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/46111503",
+   "attr_original": "(c) D.F.Silva, some rights reserved (CC BY-NC), uploaded by D.F.Silva"
+  },
+  {
+   "arquivo": "images/lipaugus-vociferans-2.jpg",
+   "autor": "Max Wolf Breshears",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/405214933",
+   "attr_original": "(c) Max Wolf Breshears, some rights reserved (CC BY-NC), uploaded by Max Wolf Breshears"
+  },
+  {
+   "arquivo": "images/lipaugus-vociferans-3.jpg",
+   "autor": "Eric van den Berghe",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/63906796",
+   "attr_original": "(c) Eric van den Berghe, some rights reserved (CC BY-NC), uploaded by Eric van den Berghe"
+  }
+ ],
+ "Turdus leucomelas": [
+  {
+   "arquivo": "images/turdus-leucomelas-1.jpg",
+   "autor": "Christoph Moning",
+   "licenca": "CC BY",
+   "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/445697745",
+   "attr_original": "(c) Christoph Moning, some rights reserved (CC BY), uploaded by Christoph Moning"
+  }
+ ],
+ "Ramphastos tucanus": [
+  {
+   "arquivo": "images/ramphastos-tucanus-1.jpg",
+   "autor": "Gerry van Tonder",
+   "licenca": "CC BY",
+   "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/56615689",
+   "attr_original": "(c) Gerry van Tonder, some rights reserved (CC BY), uploaded by Gerry van Tonder"
+  }
+ ],
+ "Estrilda astrild": [
+  {
+   "arquivo": "images/estrilda-astrild-1.jpg",
+   "autor": "Daniel Raposo",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/4814781",
+   "attr_original": "(c) Daniel Raposo, some rights reserved (CC BY-NC), uploaded by Daniel Raposo"
+  }
+ ],
+ "Ramphocelus carbo": [
+  {
+   "arquivo": "images/ramphocelus-carbo-1.jpg",
+   "autor": "tomasjlinares",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/51407148",
+   "attr_original": "(c) tomasjlinares, some rights reserved (CC BY-NC)"
+  },
+  {
+   "arquivo": "images/ramphocelus-carbo-2.jpg",
+   "autor": "ierpabirding2019",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/57574978",
+   "attr_original": "(c) ierpabirding2019, some rights reserved (CC BY-NC)"
+  },
+  {
+   "arquivo": "images/ramphocelus-carbo-3.jpg",
+   "autor": "Nico Vromant",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/13599887",
+   "attr_original": "(c) Nico Vromant, some rights reserved (CC BY-NC), uploaded by Nico Vromant"
+  }
+ ],
+ "Euphonia chlorotica": [
+  {
+   "arquivo": "images/euphonia-chlorotica-1.jpg",
+   "autor": "Dario Sanches",
+   "licenca": "CC BY-SA",
+   "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/17518",
+   "attr_original": "(c) Dario Sanches, some rights reserved (CC BY-SA)"
+  }
+ ],
+ "Volatinia jacarina": [
+  {
+   "arquivo": "images/volatinia-jacarina-1.jpg",
+   "autor": "Gonzalo Zepeda Martínez",
+   "licenca": "CC BY-SA",
+   "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/2114103",
+   "attr_original": "(c) Gonzalo Zepeda Martínez, some rights reserved (CC BY-SA), uploaded by Gonzalo Zepeda Martínez"
+  }
+ ],
+ "Cyphorhinus arada": [
+  {
+   "arquivo": "images/cyphorhinus-arada-1.jpg",
+   "autor": "Hudson Martins Soares",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/64710935",
+   "attr_original": "(c) Hudson Martins Soares, some rights reserved (CC BY-NC), uploaded by Hudson Martins Soares"
+  },
+  {
+   "arquivo": "images/cyphorhinus-arada-2.jpg",
+   "autor": "Paul Cools",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/37787109",
+   "attr_original": "(c) Paul Cools, some rights reserved (CC BY-NC), uploaded by Paul Cools"
+  }
+ ],
+ "Pauxi tuberosa": [
+  {
+   "arquivo": "images/pauxi-tuberosa-1.jpg",
+   "autor": "Carlos Sanchez",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/10989330",
+   "attr_original": "(c) Carlos Sanchez, some rights reserved (CC BY-NC), uploaded by Carlos Sanchez"
+  }
+ ],
+ "Amazona farinosa": [
+  {
+   "arquivo": "images/amazona-farinosa-1.jpg",
+   "autor": "UM carmelita",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/459709861",
+   "attr_original": "(c) UM carmelita, some rights reserved (CC BY-NC), uploaded by UM carmelita"
+  }
+ ],
+ "Opisthocomus hoazin": [
+  {
+   "arquivo": "images/opisthocomus-hoazin-1.jpg",
+   "autor": "David Cook Wildlife Photography",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/5220",
+   "attr_original": "(c) David Cook Wildlife Photography, some rights reserved (CC BY-NC)"
+  }
+ ],
+ "Cacicus cela": [
+  {
+   "arquivo": "images/cacicus-cela-1.jpg",
+   "autor": "Ad Konings",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/268858460",
+   "attr_original": "(c) Ad Konings, some rights reserved (CC BY-NC), uploaded by Ad Konings"
+  },
+  {
+   "arquivo": "images/cacicus-cela-2.jpg",
+   "autor": "Cullen Hanks",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/5220731",
+   "attr_original": "(c) Cullen Hanks, some rights reserved (CC BY-NC), uploaded by Cullen Hanks"
+  },
+  {
+   "arquivo": "images/cacicus-cela-3.jpg",
+   "autor": "Antonio Carlos Silva Moraes",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/98763277",
+   "attr_original": "(c) Antonio Carlos Silva Moraes, some rights reserved (CC BY-NC), uploaded by Antonio Carlos Silva Moraes"
+  }
+ ],
+ "Crotophaga ani": [
+  {
+   "arquivo": "images/crotophaga-ani-1.jpg",
+   "autor": "Elvis Jimenez",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/64136905",
+   "attr_original": "(c) Elvis Jimenez, some rights reserved (CC BY-NC), uploaded by Elvis Jimenez"
+  }
+ ],
+ "Tyto furcata": [
+  {
+   "arquivo": "images/tyto-furcata-1.jpg",
+   "autor": "Paul Cools",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/1975996",
+   "attr_original": "(c) Paul Cools, some rights reserved (CC BY-NC), uploaded by Paul Cools"
+  }
+ ],
+ "Psarocolius decumanus": [
+  {
+   "arquivo": "images/psarocolius-decumanus-1.jpg",
+   "autor": "Charles J Sharp",
+   "licenca": "CC BY-SA",
+   "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/93426331",
+   "attr_original": "(c) Charles J Sharp\n, some rights reserved (CC BY-SA)"
+  }
+ ],
+ "Harpia harpyja": [
+  {
+   "arquivo": "images/harpia-harpyja-1.jpg",
+   "autor": "Luciano Massa",
+   "licenca": "CC BY",
+   "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/228987761",
+   "attr_original": "(c) Luciano Massa, some rights reserved (CC BY), uploaded by Luciano Massa"
+  }
+ ],
+ "Pulsatrix perspicillata": [
+  {
+   "arquivo": "images/pulsatrix-perspicillata-1.jpg",
+   "autor": "Mark Dennis",
+   "licenca": "CC BY-NC",
+   "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/58602679",
+   "attr_original": "(c) Mark Dennis, some rights reserved (CC BY-NC), uploaded by Mark Dennis"
+  }
+ ],
+ "Ara ararauna": [
+  {
+   "arquivo": "images/ara-ararauna-1.jpg",
+   "autor": "Michael Gäbler",
+   "licenca": "CC BY",
+   "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fonte": "https://www.inaturalist.org/photos/157594387",
+   "attr_original": "(c) Michael Gäbler, some rights reserved (CC BY)"
+  }
+ ]
+}
